@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>For Shanzu ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Dancing+Script:wght@500;700&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:linear-gradient(135deg,#ff4d6d,#ff99ac);
+  font-family:"Poppins",sans-serif;
+  color:white;
+  text-align:center;
+  overflow:hidden;
+}
+
+/* cinematic glow pulse */
+body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:radial-gradient(circle,#ffffff33,transparent 60%);
+  animation:pulse 4s infinite;
+  pointer-events:none;
+}
+@keyframes pulse{
+  0%,100%{opacity:.2}
+  50%{opacity:.6}
+}
+
+.container{
+  background:rgba(255,255,255,0.12);
+  backdrop-filter:blur(12px);
+  padding:40px;
+  border-radius:20px;
+  box-shadow:0 10px 40px rgba(0,0,0,0.3);
+  max-width:850px;
+  width:94%;
+  z-index:2;
+}
+
+h1{margin-bottom:25px}
+
+.buttons{display:flex;justify-content:center;gap:20px;margin-top:20px}
+
+button{
+  border:none;
+  padding:14px 26px;
+  border-radius:999px;
+  font-size:1rem;
+  cursor:pointer;
+  font-weight:600;
+  transition:0.25s;
+}
+
+.primary{background:#ff3366;color:white}
+.secondary{background:white;color:#ff3366}
+
+/* handwritten note */
+.note{
+  font-family:"Dancing Script",cursive;
+  font-size:1.6rem;
+  line-height:1.8;
+}
+
+/* floating hearts insane mode */
+.heart{
+  position:fixed;
+  bottom:-20px;
+  font-size:20px;
+  animation:floatUp 6s linear infinite;
+}
+@keyframes floatUp{
+  to{transform:translateY(-110vh)}
+}
+
+/* confetti storm */
+.confetti{
+  position:fixed;
+  width:10px;
+  height:10px;
+  top:0;
+  animation:fall 3s linear forwards;
+}
+@keyframes fall{
+  to{transform:translateY(100vh) rotate(720deg);}
+}
+
+/* teddy rain */
+.teddy{
+  position:fixed;
+  width:80px;
+  top:-80px;
+  animation:fall 4s linear forwards;
+}
+
+/* cinematic yes screen */
+.yesScreen{
+  font-size:clamp(26px,7vw,60px);
+  font-weight:700;
+  animation:zoom 1s ease forwards;
+}
+@keyframes zoom{
+  from{transform:scale(.5);opacity:0}
+  to{transform:scale(1);opacity:1}
+}
+
+/* final letter mobile fit */
+.finalText{
+  font-size:clamp(14px,3.8vw,20px);
+  line-height:1.6;
+  text-align:center;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container" id="app"></div>
+
+<script>
+
+const app=document.getElementById("app");
+
+/* floating hearts */
+function createHeart(){
+  const heart=document.createElement("div");
+  heart.className="heart";
+  heart.innerHTML="💖";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.fontSize=(Math.random()*30+20)+"px";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),6000);
+}
+setInterval(createHeart,300);
+
+/* confetti storm */
+function confetti(){
+  for(let i=0;i<120;i++){
+    const c=document.createElement("div");
+    c.className="confetti";
+    c.style.left=Math.random()*100+"vw";
+    c.style.background=`hsl(${Math.random()*360},100%,60%)`;
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),3000);
+  }
+}
+
+/* teddy rain */
+function teddyRain(){
+  for(let i=0;i<18;i++){
+    const img=document.createElement("img");
+    img.src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif";
+    img.className="teddy";
+    img.style.left=Math.random()*100+"vw";
+    document.body.appendChild(img);
+    setTimeout(()=>img.remove(),4000);
+  }
+}
+
+/* FIRST PAGE */
+function firstPage(){
+app.innerHTML=`
+<h1>Shanzu… will you be my valentine? 🥺</h1>
+<div class="buttons">
+<button class="primary" onclick="yesClicked()">Yes</button>
+<button class="secondary" onclick="noClicked()">No</button>
+</div>
+`;
+}
+
+/* NO BEHAVIOR */
+let toggle=false;
+function noClicked(){
+toggle=!toggle;
+
+app.innerHTML=`
+<h1>
+${toggle
+? "nice try smartypants but the No button is broken 😔"
+: "No-uh. You are NOT saying no to your baby boy today."}
+</h1>
+
+<div class="buttons">
+<button class="primary" onclick="yesClicked()">Yes</button>
+<button class="secondary" style="transform:scale(.7)">No</button>
+</div>
+`;
+}
+
+/* YES INSANE MODE */
+function yesClicked(){
+confetti();
+teddyRain();
+
+app.innerHTML=`
+<div class="yesScreen">
+WOAHHHHHHHHH 😭🔥<br>
+SHE SAID YESSSSSSS<br>
+RAAAAAAAAAAAAAAA
+</div>
+`;
+
+setTimeout(finalPage,4000);
+}
+
+/* FINAL LETTER */
+function finalPage(){
+app.innerHTML=`
+<div class="finalText">
+i know i have said this before; but i ahmad khan, promise u to never let go of ur hand no matter how hard things get.
+i wanted to show u i'll stick by ur side no matter what and i think i did an almost decent job.
+dearest shanzu u have no idea how sweet my mouth is whenever i say that name.. ahhhhh shanzu...
+i just wanted to say please wait for me to get my act togather so i can come and take u away to our special place.
+i know we'll get there inshallah.
+the thought of that NOT happening doesn't even enter my mind anymore.
+And Godforbid if anything happens then remember; i'll search for you in a thousand worlds and ten thousand life times.
+our little universe.
+you are so pretty that it makes me question how lucky did i have to be to stumble upon u.
+like u have the kind of beauty that make u care about beauty.
+hope that makes sense.
+write this all down so u wont forget, u found u person for life, for forever.
+this man doesn't falter, doesn't abandon and most certainly doesn't cower.
+i love you 3000.
+1 million kisses for my baby.
+A.
+</div>
+`;
+}
+
+firstPage();
+
+</script>
+
+</body>
+</html>
